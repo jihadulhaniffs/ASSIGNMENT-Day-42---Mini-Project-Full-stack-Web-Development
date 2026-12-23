@@ -13,21 +13,20 @@ INSERT INTO course_categories (category_name, description) VALUES
 ('Blockchain', 'Dasar smart contract, kriptografi, dan aplikasi terdesentralisasi');
 
 INSERT INTO users (name, email, password_hash, role) VALUES
-('Budi Santoso', 'budi.instructor@lms.test', 'hash_budi_001', 'instructor'),
-('Siti Rahmawati', 'siti.instructor@lms.test', 'hash_siti_002', 'instructor'),
-('Andi Wijaya', 'andi.instructor@lms.test', 'hash_andi_003', 'instructor'),
-('Dewi Lestari', 'dewi.instructor@lms.test', 'hash_dewi_004', 'instructor'),
-('Rizky Pratama', 'rizky.student@lms.test', 'hash_rizky_005', 'student'),
-('Nadia Putri', 'nadia.student@lms.test', 'hash_nadia_006', 'student'),
-('Fajar Nugroho', 'fajar.student@lms.test', 'hash_fajar_007', 'student'),
-('Aulia Rahman', 'aulia.student@lms.test', 'hash_aulia_008', 'student'),
-('Dimas Saputra', 'dimas.student@lms.test', 'hash_dimas_009', 'student'),
-('Intan Permata', 'intan.student@lms.test', 'hash_intan_010', 'student'),
-('Bagas Kurniawan', 'bagas.student@lms.test', 'hash_bagas_011', 'student'),
-('Citra Maharani', 'citra.student@lms.test', 'hash_citra_012', 'student'),
-('Rafi Hidayat', 'rafi.student@lms.test', 'hash_rafi_013', 'student'),
-('Tiara Kusuma', 'tiara.student@lms.test', 'hash_tiara_014', 'student'),
-('Hendra Gunawan', 'hendra.admin@lms.test', 'hash_hendra_015', 'admin');
+('Fadhil Surya', 'fadhil.instructor@dibimbing.id', 'hash_fadhil_001', 'instructor'),
+('Vicky Hermawan', 'vicky.instructor@dibimbing.id', 'hash_vicky_002', 'instructor'),
+('Nabila', 'nabila.admin@dibimbing.id', 'hash_nabila_003', 'admin'),
+('Mayang', 'mayang.admin@dibimbing.id', 'hash_mayang_004', 'admin'),
+('Jihadul Hanif', 'jihadulhanif.student@dibimbing.id', 'hash_jihadulhanif_005', 'student'),
+('Richie Leonardo', 'richie.student@dibimbing.id', 'hash_richie_006', 'student'),
+('Gilang M.I', 'gilang.student@dibimbing.id', 'hash_gilang_007', 'student'),
+('Adrian Surya', 'adrian.student@dibimbing.id', 'hash_adrian_008', 'student'),
+('Handoko', 'handoko.student@dibimbing.id', 'hash_handoko_009', 'student'),
+('Islah', 'islah.student@dibimbing.id', 'hash_islah_010', 'student'),
+('Bagas', 'bagas.student@dibimbing.id', 'hash_bagas_011', 'student'),
+('Citra Putri', 'citra.student@dibimbing.id', 'hash_citra_012', 'student'),
+('Rafi Ahmad', 'rafi.student@dibimbing.id', 'hash_rafi_013', 'student'),
+('Tiara Safitri', 'tiara.student@dibimbing.id', 'hash_tiara_014', 'student');
 
 INSERT INTO courses (category_id, instructor_id, course_name, description, price, quota) VALUES
 (1, 1, 'Node.js & Express Fundamental', 'Belajar membangun REST API dari nol dengan Express', 150000.00, 30),
