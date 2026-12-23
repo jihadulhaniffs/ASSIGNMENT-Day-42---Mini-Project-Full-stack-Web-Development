@@ -24,7 +24,7 @@ File sumber diagram tersedia di [`erd/erd-lms.drawio`](erd/erd-lms.drawio).
 |---|---|---|---|
 | `course_categories` | `category_id` | - | Menyimpan daftar kategori course (`category_name` UNIQUE). |
 | `users` | `user_id` | - | Menyimpan data pengguna dengan peran `student`, `instructor`, atau `admin` (`email` UNIQUE). |
-| `courses` | `course_id` | `category_id` -> `course_categories.category_id`, `instructor_id` -> `users.user_id` | Menyimpan data course beserta harga (`DECIMAL(12,2)`), kuota, dan instruktur pembuatnya. |
+| `courses` | `course_id` | `category_id` -> `course_categories.category_id`, `instructor_id` -> `users.user_id` | Menyimpan data course beserta harga (`DECIMAL(12,2)`), kuota, dan instructor pembuatnya. |
 | `enrollments` | `enrollment_id` | `user_id` -> `users.user_id`, `course_id` -> `courses.course_id` | Junction table untuk pendaftaran student ke course dengan constraint `UNIQUE (user_id, course_id)`. |
 | `attendances` | `attendance_id` | `user_id` -> `users.user_id`, `course_id` -> `courses.course_id` | Mencatat kehadiran student (`check_in_at`, `check_out_at`, dan status `present`/`late`/`absent`). |
 | `assignments` | `assignment_id` | `course_id` -> `courses.course_id` | Menyimpan tugas/evaluasi pada setiap course (`hands_on`, `assignment`, `pre_test`) beserta deadline. |
@@ -49,7 +49,7 @@ Notasi yang digunakan pada ERD adalah **Crow's Foot** (`||` berarti tepat satu, 
 | Urutan | File | Deskripsi |
 |---:|---|---|
 | 1 | [`sql/01_ddl_skema.sql`](sql/01_ddl_skema.sql) | Membuat database `db_lms` dan 6 tabel beserta constraint PK, FK, `UNIQUE`, `CHECK`, `ON UPDATE`, dan `ON DELETE`. |
-| 2 | [`sql/02_dml_data.sql`](sql/02_dml_data.sql) | Mengisi data awal sebanyak 85 baris total: `course_categories` (10), `users` (15), `courses` (15), `enrollments` (15), `attendances` (15), `assignments` (15). |
+| 2 | [`sql/02_dml_data.sql`](sql/02_dml_data.sql) | Mengisi data awal sebanyak 84 baris total: `course_categories` (10), `users` (14), `courses` (15), `enrollments` (15), `attendances` (15), `assignments` (15). |
 | 3 | [`sql/03_querries.sql`](sql/03_querries.sql) | Menjalankan seluruh query SQL Fundamentals, Aggregate & Conditional Logic, dan Join Statements. |
 | 4 | [`sql/04_optimization.sql`](sql/04_optimization.sql) | Mengecek `EXPLAIN` sebelum index, membuat 3 index, menjalankan `ANALYZE TABLE`, mengecek `EXPLAIN` sesudah index, dan menampilkan daftar index. |
 
@@ -98,9 +98,34 @@ Catatan: File `04_optimization.sql` sebaiknya dijalankan satu kali saja karena p
 
 ### Interpretasi Hasil `EXPLAIN`
 
-- **Sebelum penambahan index**: Query filter pada kolom `price`, `quota`, dan `deadline` tidak memiliki index pendukung sehingga `possible_keys` dan `key` bernilai `NULL` dan MySQL melakukan pembacaan seluruh baris tabel (`type: ALL` / full table scan).
-- **Sesudah penambahan index**: Kolom `possible_keys` menampilkan index yang telah dibuat dan dapat digunakan oleh optimizer (`idx_courses_price`, `idx_courses_quota_price`, `idx_assignments_deadline`). Pada tabel berukuran kecil seperti dataset latihan ini (15 baris), MySQL optimizer dapat tetap memilih `type: ALL` pada sebagian query karena membaca satu halaman data langsung lebih murah secara biaya dibanding melompat ke struktur B-Tree index. Ketika jumlah data bertambah besar (ribuan hingga jutaan baris), penggunaan index (`type: range` atau `ref`) akan memangkas jumlah baris yang dipindai (`rows`) secara signifikan dan menghilangkan proses pengurutan tambahan (`Using filesort`).
-- Pada pemeriksaan `SHOW INDEX FROM assignments`, index `idx_assignments_deadline` tercatat aktif pada kolom `deadline` dengan nilai `Cardinality: 12`.
+- **Sebelum penambahan index (`Results 1`)**: Pada query `WHERE price BETWEEN 50000 AND 200000`, kolom `type` bernilai `ALL` (full table scan), `possible_keys` bernilai `NULL`, dan `key` bernilai `NULL` karena belum ada index pada kolom `price`.
+- **Sesudah penambahan index (`Results 1 (6)`)**: Pada query yang sama, kolom `type` berubah dari `ALL` menjadi `range` dan `possible_keys` menampilkan `idx_courses_price`. Perubahan ini menunjukkan MySQL optimizer langsung memanfaatkan B-Tree index untuk membatasi rentang baris yang dibaca tanpa memindai seluruh tabel.
+- **Dampak pada skala besar**: Pada tabel berisi ribuan hingga jutaan baris, pengurangan scan dari `ALL` ke `range` memangkas jumlah baris yang dipindai (`rows`) dan waktu eksekusi secara signifikan, termasuk membantu query pengurutan agar terhindar dari proses `Using filesort`.
+
+---
+
+## Bukti Screenshot
+
+### 1. DDL - Daftar 6 Tabel (`db_lms`)
+![DDL Tables](screenshots/01_ddl_tables.jpg)
+
+### 2. DML - Data Tabel `users` (14 Baris)
+![DML Users](screenshots/02_dml_users.jpg)
+
+### 3. Basic Query - `BETWEEN 50000 AND 200000`
+![Query BETWEEN](screenshots/03_query_between.jpg)
+
+### 4. Basic Query - `LIKE '%SQL%'`
+![Query LIKE](screenshots/04_query_like.jpg)
+
+### 5. Conditional Logic - `CASE WHEN`
+![Query CASE WHEN](screenshots/05_query_case_when.png)
+
+### 6. Optimization - `EXPLAIN` Sebelum Index (`type: ALL`, `possible_keys: NULL`)
+![EXPLAIN Before Index](screenshots/06_explain_before.png)
+
+### 7. Optimization - `EXPLAIN` Sesudah Index (`type: range`, `possible_keys: idx_courses_price`)
+![EXPLAIN After Index](screenshots/07_explain_after.png)
 
 ---
 
@@ -112,6 +137,13 @@ Catatan: File `04_optimization.sql` sebaiknya dijalankan satu kali saja karena p
     erd-lms.drawio
     erd-lms.png
   screenshots/
+    01_ddl_tables.jpg
+    02_dml_users.jpg
+    03_query_between.jpg
+    04_query_like.jpg
+    05_query_case_when.png
+    06_explain_before.png
+    07_explain_after.png
   sql/
     01_ddl_skema.sql
     02_dml_data.sql
