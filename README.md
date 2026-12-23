@@ -1,4 +1,4 @@
-## Mini Project Full-stack Web Development - SQL Database
+# Mini Project Full-stack Web Development - SQL Database
 
 Proyek implementasi database relasional menggunakan MySQL 8.0 ini mencakup pembuatan Entity Relationship Diagram (ERD), DDL, DML, query SQL (fundamentals, aggregate, conditional logic, dan join), serta optimasi query dengan indexing dan `EXPLAIN`. Proyek ini memodelkan kebutuhan data pada aplikasi web secara terstruktur sebagai dokumentasi pembelajaran sekaligus portofolio dasar database SQL.
 
@@ -19,7 +19,7 @@ Berdasarkan panduan Mini Project Full-stack Web Development - SQL:
 
 ## Pernyataan Penggunaan AI
 
-Dalam pengerjaan proyek ini, AI digunakan secara terbatas sebagai sarana diskusi dan meminta pendapat secara bertahap (step-by-step), memperoleh saran perbaikan penulisan kode agar lebih bersih dan optimal, serta membantu mengoreksi kesalahan apabila ditemukan error. Perancangan konsep secara menyeluruh, pengambilan keputusan desain, penulisan serta pengujian file SQL, dan penyusunan isi tugas dikerjakan secara mandiri oleh penulis. Penulis bertanggungjawab penuh dan memahami seluruh isi proyek ini.
+Dalam pengerjaan proyek ini, AI digunakan secara terbatas sebagai sarana diskusi dan meminta pendapat secara bertahap (step-by-step), memperoleh saran perbaikan penulisan kode agar lebih bersih dan optimal, serta membantu mengoreksi kesalahan apabila ditemukan error. Perancangan konsep secara menyeluruh, pengambilan keputusan desain, penulisan serta pengujian file SQL, dan penyusunan isi tugas dikerjakan secara mandiri oleh penulis. Penulis bertanggung jawab penuh dan memahami seluruh isi proyek ini.
 
 ---
 
@@ -34,10 +34,10 @@ Dalam pengerjaan proyek ini, AI digunakan secara terbatas sebagai sarana diskusi
 
 ## Ringkasan Database
 
-Database `db_lms` untuk studi kasus Learning Management System terdiri dari 6 tabel (3 tabel inti dan 3 tabel pengembangan) dengan engine `InnoDB`, charset `utf8mb4`, dan total 85 baris data awal:
+Database `db_lms` untuk studi kasus Learning Management System terdiri dari 6 tabel (3 tabel inti dan 3 tabel pengembangan) dengan engine `InnoDB`, charset `utf8mb4`, dan total 84 baris data awal:
 
 - `course_categories`: 10 baris
-- `users`: 15 baris
+- `users`: 14 baris
 - `courses`: 15 baris
 - `enrollments`: 15 baris
 - `attendances`: 15 baris
@@ -69,6 +69,13 @@ README.md
     erd-lms.drawio
     erd-lms.png
   screenshots/
+    01_ddl_tables.jpg
+    02_dml_users.jpg
+    03_query_between.jpg
+    04_query_like.jpg
+    05_query_case_when.png
+    06_explain_before.png
+    07_explain_after.png
   sql/
     01_ddl_skema.sql
     02_dml_data.sql
@@ -115,7 +122,7 @@ Notasi yang digunakan pada ERD ([`02-lms/erd/erd-lms.png`](02-lms/erd/erd-lms.pn
 2. Buka **DBeaver** dan hubungkan ke koneksi MySQL lokal.
 3. Jalankan file SQL di folder `02-lms/sql/` secara berurutan menggunakan **Execute SQL Script** (`Alt + X`):
    - `01_ddl_skema.sql` untuk membuat database `db_lms` dan 6 tabel.
-   - `02_dml_data.sql` untuk mengisi data awal (10 kategori dan 15 baris pada 5 tabel lainnya).
+   - `02_dml_data.sql` untuk mengisi data awal (10 kategori, 14 user, dan 15 baris pada 4 tabel lainnya; total 84 baris).
    - `03_querries.sql` untuk menjalankan seluruh query dasar, agregasi, kondisional, dan join.
    - `04_optimization.sql` untuk membandingkan output `EXPLAIN` sebelum dan sesudah penambahan index (jalankan satu kali saja agar tidak terjadi duplikasi index).
 
@@ -127,4 +134,11 @@ Notasi yang digunakan pada ERD ([`02-lms/erd/erd-lms.png`](02-lms/erd/erd-lms.pn
 
 ![ERD Learning Management System](02-lms/erd/erd-lms.png)
 
-- Dokumentasi bukti hasil eksekusi query dan perbandingan `EXPLAIN` disimpan pada folder `02-lms/screenshots/`.
+- **Bukti Eksekusi Query & Optimization (`db_lms`)**:
+  - [DDL - Daftar 6 Tabel](02-lms/screenshots/01_ddl_tables.jpg)
+  - [DML - Data Tabel `users`](02-lms/screenshots/02_dml_users.jpg)
+  - [Query `BETWEEN`](02-lms/screenshots/03_query_between.jpg)
+  - [Query `LIKE`](02-lms/screenshots/04_query_like.jpg)
+  - [Query `CASE WHEN`](02-lms/screenshots/05_query_case_when.png)
+  - [`EXPLAIN` Sebelum Index](02-lms/screenshots/06_explain_before.png)
+  - [`EXPLAIN` Sesudah Index](02-lms/screenshots/07_explain_after.png)
